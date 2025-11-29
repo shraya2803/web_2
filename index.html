@@ -1,0 +1,366 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Registration</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .container {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-size: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 600;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="tel"],
+        select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .error {
+            color: #dc3545;
+            font-size: 0.85rem;
+            margin-top: 0.3rem;
+            display: none;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 2rem;
+            margin-top: 0.5rem;
+        }
+
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: normal;
+        }
+
+        .radio-group input[type="radio"] {
+            width: auto;
+        }
+
+        .checkbox-group {
+            margin-top: 0.5rem;
+        }
+
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: normal;
+            margin-bottom: 0.5rem;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+        }
+
+        button {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .success-message {
+            display: none;
+            background: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            border: 1px solid #c3e6cb;
+        }
+
+        .required {
+            color: #dc3545;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.5rem;
+            }
+
+            .radio-group {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Registration Form</h1>
+
+        <form id="registrationForm" method="POST" action="register.php">
+            <div class="form-group">
+                <label for="fullname">Full Name <span class="required">*</span></label>
+                <input type="text" id="fullname" name="fullname" required>
+                <div class="error" id="fullname-error">Please enter your full name</div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email <span class="required">*</span></label>
+                <input type="email" id="email" name="email" required>
+                <div class="error" id="email-error">Please enter a valid email</div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password <span class="required">*</span></label>
+                <input type="password" id="password" name="password" required>
+                <div class="error" id="password-error">Password must be at least 8 characters</div>
+            </div>
+
+            <div class="form-group">
+                <label for="confirm-password">Confirm Password <span class="required">*</span></label>
+                <input type="password" id="confirm-password" name="confirm_password" required>
+                <div class="error" id="confirm-password-error">Passwords do not match</div>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" placeholder="123-456-7890">
+            </div>
+
+            <div class="form-group">
+                <label>Gender <span class="required">*</span></label>
+                <div class="radio-group">
+                    <label>
+                        <input type="radio" name="gender" value="male" required> Male
+                    </label>
+                    <label>
+                        <input type="radio" name="gender" value="female"> Female
+                    </label>
+                    <label>
+                        <input type="radio" name="gender" value="other"> Other
+                    </label>
+                </div>
+                <div class="error" id="gender-error">Please select a gender</div>
+            </div>
+
+            <div class="form-group">
+                <label for="country">Country <span class="required">*</span></label>
+                <select id="country" name="country" required>
+                    <option value="">Select your country</option>
+                    <option value="US">United States</option>
+                    <option value="UK">United Kingdom</option>
+                    <option value="CA">Canada</option>
+                    <option value="AU">Australia</option>
+                    <option value="IN">India</option>
+                    <option value="other">Other</option>
+                </select>
+                <div class="error" id="country-error">Please select a country</div>
+            </div>
+
+            <div class="form-group">
+                <label>Interests</label>
+                <div class="checkbox-group">
+                    <label>
+                        <input type="checkbox" name="interests[]" value="sports"> Sports
+                    </label>
+                    <label>
+                        <input type="checkbox" name="interests[]" value="music"> Music
+                    </label>
+                    <label>
+                        <input type="checkbox" name="interests[]" value="reading"> Reading
+                    </label>
+                    <label>
+                        <input type="checkbox" name="interests[]" value="travel"> Travel
+                    </label>
+                </div>
+            </div>
+
+            <button type="submit">Register</button>
+        </form>
+
+        <div class="success-message" id="success-message">
+            Registration successful! Your information has been submitted.
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+            // Real-time validation
+            $('#fullname').on('blur', function () {
+                if ($(this).val().trim().length < 2) {
+                    $('#fullname-error').show();
+                } else {
+                    $('#fullname-error').hide();
+                }
+            });
+
+            $('#email').on('blur', function () {
+                const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailPattern.test($(this).val())) {
+                    $('#email-error').show();
+                } else {
+                    $('#email-error').hide();
+                }
+            });
+
+            $('#password').on('blur', function () {
+                if ($(this).val().length < 8) {
+                    $('#password-error').show();
+                } else {
+                    $('#password-error').hide();
+                }
+            });
+
+            $('#confirm-password').on('blur', function () {
+                if ($(this).val() !== $('#password').val()) {
+                    $('#confirm-password-error').show();
+                } else {
+                    $('#confirm-password-error').hide();
+                }
+            });
+
+            // Form submission validation
+            $('#registrationForm').on('submit', function (e) {
+                e.preventDefault();
+
+                let isValid = true;
+
+                // Validate full name
+                if ($('#fullname').val().trim().length < 2) {
+                    $('#fullname-error').show();
+                    isValid = false;
+                } else {
+                    $('#fullname-error').hide();
+                }
+
+                // Validate email
+                const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailPattern.test($('#email').val())) {
+                    $('#email-error').show();
+                    isValid = false;
+                } else {
+                    $('#email-error').hide();
+                }
+
+                // Validate password
+                if ($('#password').val().length < 8) {
+                    $('#password-error').show();
+                    isValid = false;
+                } else {
+                    $('#password-error').hide();
+                }
+
+                // Validate confirm password
+                if ($('#confirm-password').val() !== $('#password').val()) {
+                    $('#confirm-password-error').show();
+                    isValid = false;
+                } else {
+                    $('#confirm-password-error').hide();
+                }
+
+                // Validate gender
+                if (!$('input[name="gender"]:checked').length) {
+                    $('#gender-error').show();
+                    isValid = false;
+                } else {
+                    $('#gender-error').hide();
+                }
+
+                // Validate country
+                if ($('#country').val() === '') {
+                    $('#country-error').show();
+                    isValid = false;
+                } else {
+                    $('#country-error').hide();
+                }
+
+                if (isValid) {
+                    // Submit form via AJAX
+                    $.ajax({
+                        url: 'register.php',
+                        type: 'POST',
+                        data: $(this).serialize(),
+                        success: function (response) {
+                            $('#success-message').fadeIn();
+                            $('#registrationForm')[0].reset();
+
+                            setTimeout(function () {
+                                $('#success-message').fadeOut();
+                            }, 3000);
+                        },
+                        error: function () {
+                            alert('An error occurred. Please try again.');
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
